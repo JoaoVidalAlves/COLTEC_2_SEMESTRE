@@ -1,50 +1,40 @@
 # REGRAS DE NEGOCIO
 
 
-### Usuario
+### Clientes e atendimento
 |REGRA|ENTIDADE|TIPO|DESCRICAO|
 |:---:|:---:|:---:|:---|
-RN01 | Usuario      | Relação   | Todo usuário é cliente ou funcionário.|
-RN02 | Usuario      | Validação | O usuário é identificado por CPF ou celular.|
-RN03 | Funcionario  | Relação   | Todo funcionário é um usuário, mas nem todo usuário é funcionário.|
-RN04 | Funcionario  | Validação | O funcionário tem cargo e nível de acesso (administração/TI, gerente ou atendente).|
-RN05 | Cliente      | Relação   | Um cliente pode fazer vários pedidos, mas cada pedido pertence a um único cliente.|
-RN06 | Cliente      | Validação | O cliente só visualiza a lista de produtos com preços e os próprios pedidos.|
-RN07 | Gerente      | Validação | Só o gerente pode alterar preços e criar promoções.|
-RN08 | Cliente      | Relação   | Um cliente pode ter vários endereços, e o pedido de delivery usa um deles.|
-RN09 | Usuario      | Validação | Todo usuário com acesso ao sistema tem login e senha.|
+RN01 | Cliente      | Validação | Todo cliente tem CPF e celular únicos. Esses dois campos identificam o cliente no atendimento.|
+RN02 | Cliente      | Relação   | Cada cliente tem um endereço cadastrado, usado nas entregas.|
+RN03 | Cliente      | Validação | Ao informar CPF ou celular, o atendente vê o endereço e os produtos que o cliente mais compra.|
+RN04 | Cliente      | Validação | Cliente que já tem pedidos não pode ser apagado: o banco recusa a exclusão.|
 
-### Produto
+### Produtos, preços e promoções
 |REGRA|ENTIDADE|TIPO|DESCRICAO|
 |:---:|:---:|:---:|:---|
-RN01 | Produto      | Validação | Não é possível vender um produto sem estoque suficiente.|
-RN02 | Produto      | Relação   | Todo produto pertence a uma categoria e tem preço, quantidade e validade.|
-RN03 | Produto      | Validação | Medicamentos que exigem receita só podem ser vendidos com a receita registrada.|
-RN04 | Produto      | Relação   | Todo produto é fornecido por um ou mais fornecedores, e cada compra de fornecedor registra data, itens e quantidades.|
-RN05 | Produto      | Relação   | Uma promoção tem período de validade e se aplica a um ou mais produtos.|
-RN06 | Produto      | Validação | Produto vencido não pode ser vendido.|
+RN05 | Produto      | Relação   | Todo produto pertence a uma categoria e a um fornecedor, e tem preço, estoque atual, estoque mínimo e validade.|
+RN06 | Produto      | Validação | Produtos que exigem receita são marcados. Ao vendê-los, a receita do cliente deve ser registrada no item do pedido.|
+RN07 | Promocao     | Relação   | Uma promoção tem percentual de desconto e período de vigência. O preço promocional é calculado dentro desse período.|
+RN08 | Produto      | Validação | Produto retirado de venda é desativado, e não apagado, para manter o histórico.|
 
-### Pedido
+### Estoque e alertas
 |REGRA|ENTIDADE|TIPO|DESCRICAO|
 |:---:|:---:|:---:|:---|
-RN01 | Pedido       | Relação   | Todo pedido de delivery gera uma entrega com endereço, data e hora.|
-RN02 | Pedido       | Validação | Um pedido só é concluído após a confirmação de entrega.|
-RN03 | Pedido       | Relação   | Todo pedido é registrado por um funcionário (atendente) com data e hora.|
-RN04 | Pedido       | Relação   | Um pedido tem um ou mais produtos, e um produto pode estar em vários pedidos.|
-RN05 | Pedido       | Relação   | Cada item do pedido guarda a quantidade e o preço no momento da venda.|
-RN06 | Pedido       | Validação | Todo pedido tem uma forma de pagamento (dinheiro, cartão, Pix) e um valor total.|
-RN07 | Entrega      | Relação   | Toda entrega é feita por um entregador (funcionário) e tem status (preparando, a caminho, entregue).|
-RN08 | Pedido       | Validação | Todo pedido tem status (aberto, pago, cancelado, concluído).|
-RN09 | Pedido       | Validação | Um pedido pode ser cancelado antes da entrega, e o estoque volta ao valor anterior.|
-RN10 | Pedido       | Validação | O pedido pode ser feito pela internet ou pelo telefone, e o canal fica registrado.|
+RN09 | Produto      | Validação | O estoque é controlado no próprio produto e diminui quando o pedido é pago.|
+RN10 | Sistema      | Validação | O sistema alerta, por consulta, sobre produtos com estoque abaixo do mínimo, produtos vencidos ou que vencem em até 60 dias e promoções em vigor.|
 
-### Venda
+### Pedidos, pagamento e entrega
 |REGRA|ENTIDADE|TIPO|DESCRICAO|
 |:---:|:---:|:---:|:---|
-RN01 | Venda        | Validação | Toda venda reduz o estoque.|
-RN02 | Venda        | Validação | Toda compra de fornecedor aumenta o estoque.|
+RN11 | Pedido       | Relação   | Um pedido tem cliente, canal (internet, telefone ou balcão), tipo (entrega ou retirada), data e hora, status e taxa de entrega.|
+RN12 | Pedido       | Relação   | Pedido feito pelo site não tem atendente; por telefone ou balcão, registra-se o atendente.|
+RN13 | Pedido       | Relação   | Cada item do pedido guarda o preço cobrado na venda: mudar o preço depois não altera pedidos antigos.|
+RN14 | Pedido       | Validação | O total do pedido é a soma dos itens mais a taxa de entrega.|
+RN15 | Pagamento    | Relação   | O pagamento registra a forma (dinheiro, crédito, débito ou PIX), o valor e a data.|
+RN16 | Entrega      | Relação   | Cada pedido de entrega tem uma única entrega, com entregador e código de confirmação. A entrega só é concluída quando o cliente informa o código.|
+RN17 | Pedido       | Validação | O pedido passa pelos status: aberto, pago, em rota, concluído ou cancelado.|
 
-### Sistema
+### Níveis de acesso
 |REGRA|ENTIDADE|TIPO|DESCRICAO|
 |:---:|:---:|:---:|:---|
-RN01 | Sistema      | Validação | O sistema gera alerta de estoque baixo e de produto próximo do vencimento.|
+RN18 | Usuario      | Validação | Há quatro perfis (TI, gerente, atendente e cliente do site), e cada um acessa apenas o que a sua função exige. O cliente do site só vê o catálogo.|
