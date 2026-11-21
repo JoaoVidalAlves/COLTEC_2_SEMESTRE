@@ -1,25 +1,7 @@
 -- =====================================================================
 -- TRABALHO FINAL - INTRODUÇÃO A BANCO DE DADOS (COLTEC UFMG)
--- Tema 8: Sistema de Gestão de Farmácia / Delivery  (VERSÃO SIMPLES)
+-- Tema 8: Sistema de Gestão de Farmácia / Delivery
 -- Arquivo 01: CRIAÇÃO DO BANCO E DAS TABELAS (modelo físico)
---
--- Como usar: abra no MySQL Workbench e clique no raio amarelo
---            (executa o arquivo inteiro).
--- ATENÇÃO: este script APAGA o banco "farmacia_db" (se já existir)
---          e cria tudo de novo.
---
--- Guia rápido dos comandos usados aqui:
---   CREATE TABLE ........ cria uma tabela (uma "planilha" do banco)
---   PRIMARY KEY ......... o "CPF" da linha: identifica cada registro
---                         e nunca se repete
---   AUTO_INCREMENT ...... o banco numera sozinho (1, 2, 3...)
---   NOT NULL ............ o campo é obrigatório
---   UNIQUE .............. não aceita valor repetido (ex.: dois CPFs iguais)
---   DEFAULT ............. valor usado quando você não preenche o campo
---   FOREIGN KEY ......... liga uma tabela a outra: só aceita um valor
---                         que já existe na tabela de origem
---                         (ex.: um produto só pode ter categoria que existe)
---   ENUM ................ o campo só aceita uma das opções da lista
 -- =====================================================================
 
 DROP DATABASE IF EXISTS farmacia_db;

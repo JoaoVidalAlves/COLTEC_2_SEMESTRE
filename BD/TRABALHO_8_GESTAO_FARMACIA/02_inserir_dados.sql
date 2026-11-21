@@ -1,5 +1,5 @@
 -- =====================================================================
--- Arquivo 02: INSERÇÃO DE DADOS DE EXEMPLO  (VERSÃO SIMPLES)
+-- Arquivo 02: INSERÇÃO DE DADOS DE EXEMPLO
 -- Rode DEPOIS do 01_criar_banco.sql.
 -- Todos os nomes, CPFs, CNPJs e telefones são FICTÍCIOS.
 --

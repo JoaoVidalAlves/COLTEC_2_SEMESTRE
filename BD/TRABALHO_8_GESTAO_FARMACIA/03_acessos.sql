@@ -1,5 +1,5 @@
 -- =====================================================================
--- Arquivo 03: NÍVEIS DE ACESSO  (VERSÃO SIMPLES)
+-- Arquivo 03: NÍVEIS DE ACESSO
 -- Rode DEPOIS do 01 e do 02, com o usuário administrador (root).
 --
 -- Ideia: cada pessoa entra no banco com o SEU usuário, e cada usuário

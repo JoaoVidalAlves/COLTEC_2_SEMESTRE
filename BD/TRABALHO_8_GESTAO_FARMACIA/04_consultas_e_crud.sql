@@ -1,19 +1,6 @@
 -- =====================================================================
--- Arquivo 04: CONSULTAS (SELECT) E OPERAÇÕES CRUD  (VERSÃO SIMPLES)
+-- Arquivo 04: CONSULTAS (SELECT) E OPERAÇÕES CRUD
 -- Rode DEPOIS do 01 e do 02.
--- Selecione UM bloco por vez e clique no raio com o cursor
--- (Execute the selected portion), pois alguns comandos mudam dados.
---
--- CRUD = Create (INSERT) | Read (SELECT) | Update (UPDATE) | Delete (DELETE)
---
--- Guia rápido:
---   SELECT ... FROM ........ lê dados
---   WHERE .................. filtra linhas
---   JOIN ... ON ............ junta duas tabelas pela chave
---   GROUP BY ............... agrupa linhas (para contar/somar por grupo)
---   COUNT / SUM / AVG ...... contar / somar / média
---   ORDER BY ............... ordena
---   CURDATE() .............. data de hoje
 -- =====================================================================
 
 USE farmacia_db;
@@ -284,10 +271,6 @@ VALUES (10, 'Cadastro Duplicado', '10000000010', '31991110010', 'Rua Teste', '1'
 
 DELETE FROM cliente WHERE id_cliente = 10;
 
--- ---------------------------------------------------------------------
--- B11. O banco PROTEGE os dados (estes comandos dão ERRO de propósito).
---      Tire o "--" da frente de UMA linha por vez para testar:
--- ---------------------------------------------------------------------
 -- Cliente que já tem pedidos não pode ser apagado (FOREIGN KEY):
 -- DELETE FROM cliente WHERE id_cliente = 1;
 
