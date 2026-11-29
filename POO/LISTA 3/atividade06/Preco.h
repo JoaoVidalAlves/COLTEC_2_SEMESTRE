@@ -10,47 +10,18 @@ class Preco
         int centavos;
 
     public:
-        // Normaliza: 250 reais e 150 centavos viram 251 reais e 50 centavos
-        Preco(int reais = 0, int centavos = 0)
-        {
-            int total = reais * 100 + centavos;
-            this->reais = total / 100;
-            this->centavos = total % 100;
-        }
+        Preco(int reais = 0, int centavos = 0);
 
-        int getReais() const { return reais; }
-        int getCentavos() const { return centavos; }
+        int getReais() const;
+        int getCentavos() const;
+        int totalCentavos() const;
 
-        int totalCentavos() const { return reais * 100 + centavos; }
-
-        Preco operator+(const Preco& outro) const
-        {
-            return Preco(0, totalCentavos() + outro.totalCentavos());
-        }
-
-        // Necessario para a mao de obra: valor por hora x horas
-        Preco operator*(int vezes) const
-        {
-            return Preco(0, totalCentavos() * vezes);
-        }
-
-        bool operator<(const Preco& outro) const
-        {
-            return totalCentavos() < outro.totalCentavos();
-        }
-
-        bool operator==(const Preco& outro) const
-        {
-            return totalCentavos() == outro.totalCentavos();
-        }
+        Preco operator+(const Preco& outro) const;
+        Preco operator*(int vezes) const;   // valor por hora x horas, preco x quantidade
+        bool operator<(const Preco& outro) const;
+        bool operator==(const Preco& outro) const;
 };
 
-inline std::ostream& operator<<(std::ostream& os, const Preco& p)
-{
-    os << "R$ " << p.getReais() << ",";
-    if (p.getCentavos() < 10) os << "0";   // R$ 250,05 e nao 250,5
-    os << p.getCentavos();
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const Preco& p);
 
 #endif

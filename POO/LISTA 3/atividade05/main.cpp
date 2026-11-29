@@ -1,5 +1,5 @@
 // Compilacao:
-//   g++ -Wall -Wextra -std=c++11 -o instrumentos main.cpp
+//   g++ -Wall -Wextra -std=c++11 -o instrumentos main.cpp Instrumento.cpp Violao.cpp Piano.cpp Flauta.cpp
 // Execucao:
 //   ./instrumentos
 

@@ -9,11 +9,10 @@ class Flauta : public Instrumento
         int furos;
 
     public:
-        Flauta(std::string nome, int furos)
-            : Instrumento(nome), furos(furos) {}
+        Flauta(std::string nome, int furos);
 
-        int numeroDeNotas() const override { return furos * 2; }
-        std::string familia() const override { return "Sopro"; }
+        int numeroDeNotas() const override;
+        std::string familia() const override;
 };
 
 #endif

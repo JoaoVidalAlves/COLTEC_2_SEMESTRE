@@ -10,11 +10,10 @@ class Violao : public Instrumento
         int casas;
 
     public:
-        Violao(std::string nome, int cordas, int casas)
-            : Instrumento(nome), cordas(cordas), casas(casas) {}
+        Violao(std::string nome, int cordas, int casas);
 
-        int numeroDeNotas() const override { return cordas * casas; }
-        std::string familia() const override { return "Cordas"; }
+        int numeroDeNotas() const override;
+        std::string familia() const override;
 };
 
 #endif

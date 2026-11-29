@@ -10,24 +10,16 @@ class Instrumento
         std::string nome;
 
     public:
-        Instrumento(std::string nome) : nome(nome) {}
-        virtual ~Instrumento() {}
+        Instrumento(std::string nome);
+        virtual ~Instrumento();
 
         virtual int numeroDeNotas() const = 0;
         virtual std::string familia() const = 0;
 
-        virtual void imprimir(std::ostream& os) const
-        {
-            os << nome << " | Familia: " << familia()
-               << " | Notas: " << numeroDeNotas();
-        }
+        virtual void imprimir(std::ostream& os) const;
 };
 
 // Funcao livre: delega para o metodo virtual imprimir()
-inline std::ostream& operator<<(std::ostream& os, const Instrumento& i)
-{
-    i.imprimir(os);
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const Instrumento& i);
 
 #endif

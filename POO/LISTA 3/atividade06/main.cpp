@@ -1,11 +1,13 @@
 // Compilacao:
-//   g++ -Wall -Wextra -std=c++11 -o oficina main.cpp
+//   g++ -Wall -Wextra -std=c++11 -o oficina main.cpp Preco.cpp Servico.cpp MaoDeObra.cpp Peca.cpp ServicoFixo.cpp OrdemServico.cpp
 // Execucao:
 //   ./oficina
 
 #include <iostream>
 #include "Preco.h"
-#include "Servicos.h"
+#include "MaoDeObra.h"
+#include "Peca.h"
+#include "ServicoFixo.h"
 #include "OrdemServico.h"
 
 using namespace std;

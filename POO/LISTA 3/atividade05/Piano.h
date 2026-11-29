@@ -9,11 +9,10 @@ class Piano : public Instrumento
         int teclas;
 
     public:
-        Piano(std::string nome, int teclas)
-            : Instrumento(nome), teclas(teclas) {}
+        Piano(std::string nome, int teclas);
 
-        int numeroDeNotas() const override { return teclas; }
-        std::string familia() const override { return "Teclas"; }
+        int numeroDeNotas() const override;
+        std::string familia() const override;
 };
 
 #endif

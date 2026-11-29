@@ -11,22 +11,16 @@ class Servico
         std::string descricao;
 
     public:
-        Servico(std::string descricao) : descricao(descricao) {}
-        virtual ~Servico() {}
+        Servico(std::string descricao);
+        virtual ~Servico();
 
         virtual Preco valor() const = 0;
         virtual std::string categoria() const = 0;
 
-        virtual void imprimir(std::ostream& os) const
-        {
-            os << categoria() << ": " << descricao << " - " << valor();
-        }
+        virtual void imprimir(std::ostream& os) const;
 };
 
-inline std::ostream& operator<<(std::ostream& os, const Servico& s)
-{
-    s.imprimir(os);
-    return os;
-}
+// Funcao livre: delega para o metodo virtual imprimir()
+std::ostream& operator<<(std::ostream& os, const Servico& s);
 
 #endif
